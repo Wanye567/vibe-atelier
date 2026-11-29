@@ -34,7 +34,16 @@ pnpm preview    # 预览构建结果
 ```
 
 没有配置 Supabase 时站点会跑在 `src/data/seed.ts` 的演示数据上，
-侧栏会显示「本地演示数据」。此时点赞和评论只在当前浏览器里生效。
+侧栏会显示「本地演示数据」。此时点赞、评论、后台改动都只存在于这一次会话的内存里，
+刷新就还原——界面能完整走通，是为了在没有数据库时也能开发和截图。
+
+## 后台
+
+`/admin`。配了 Supabase 就是邮箱密码登录（账号在 Supabase Auth 里建），没配就是演示模式。
+
+- **作品**：新建 / 编辑 / 删除，草稿与发布分开（`published` 为假时公开页面看不到），
+  正文用 Markdown，时间线 / 代码片段 / 文件树以 JSON 编辑，写错会提示且不会入库。
+- **评论**：待审队列在前，一条一条点「通过 / 挡掉 / 删除」；通过的才会出现在公开页面。
 
 ## 接上 Supabase
 
@@ -57,12 +66,11 @@ pnpm preview    # 预览构建结果
 
 - `works.published = false` 的作品不会出现在公开页面。
 - `works.snippets / timeline / file_tree` 是 jsonb，结构见 `src/data/types.ts`。
-- `comments.status` 默认 `pending`，公开页面只查 `approved`。
-  审核目前需要在 Supabase 控制台把 status 改成 approved（后台审核页在下一步）。
+- `comments.status` 默认 `pending`，公开页面只查 `approved`；审核在 `/admin` 的评论页做。
 - 点赞走 `like_work()` 函数，匿名只能加一，不能改总数。
 
 ## 已知问题
 
 - `*.vercel.app` 在中国大陆网络经常解析不到，线上地址可能需要绑自定义域名。
 - 页面是客户端渲染，SEO 较弱；后续可以加预渲染。
-- 后台编辑器、图片上传还没做。
+- 还没做：图片上传（封面目前是程序化色块）、评论通知。

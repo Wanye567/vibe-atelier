@@ -20,6 +20,7 @@ export const seedWorks: Work[] = [
     startedOn: "2026-07-18",
     shippedOn: "2026-08-01",
     featured: true,
+    published: true,
     sortOrder: 0,
     likes: 0,
     commentCount: 0,
@@ -119,6 +120,11 @@ function readManagedWorks() {
         date: "2026-11-29",
         title: "重构成真项目",
         body: "换成 Vite + 原生 TypeScript，数据搬到 Supabase，登录和评论走真接口，样式按层拆开清掉 !important。"
+      },
+      {
+        date: "2026-11-29",
+        title: "后台能用了",
+        body: "作品的增删改、草稿与发布、评论过审都在站上做。没配数据库时进演示模式，界面能走通，但明说刷新就还原。"
       }
     ],
     fileTree: [

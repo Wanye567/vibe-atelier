@@ -35,6 +35,7 @@ export interface Work {
   startedOn: string | null;
   shippedOn: string | null;
   featured: boolean;
+  published: boolean;
   sortOrder: number;
   snippets: Snippet[];
   timeline: LogEntry[];

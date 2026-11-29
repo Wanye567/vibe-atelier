@@ -493,6 +493,12 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* 下拉框和输入框等高，并排时不至于一高一低 */
+.field input,
+.field select {
+  min-height: 44px;
+}
+
 .field input,
 .field textarea {
   width: 100%;
