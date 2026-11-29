@@ -1,0 +1,48 @@
+/* 设计变量：一处改动，全站生效 */
+:root {
+  color-scheme: light;
+
+  /* 色彩 */
+  --bg-0: #f8f9fc;
+  --bg-1: #f3f6f8;
+  --bg-2: #eaeff2;
+  --ink: #172033;
+  --text: #334155;
+  --muted: rgba(51, 65, 85, 0.66);
+  --faint: rgba(51, 65, 85, 0.42);
+  --line: rgba(23, 32, 51, 0.09);
+  --accent: #4a7c68;
+  --accent-deep: #346553;
+  --accent-soft: rgba(74, 124, 104, 0.12);
+  --accent-line: rgba(74, 124, 104, 0.3);
+  --sand: #b08c6a;
+  --danger: #b4544a;
+
+  /* 玻璃 */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --blur: 22px;
+  --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.05), 0 8px 24px -18px rgba(23, 32, 51, 0.28);
+  --shadow-md: 0 2px 6px rgba(23, 32, 51, 0.04), 0 22px 50px -28px rgba(23, 32, 51, 0.34);
+  --shadow-lg: 0 30px 80px -34px rgba(23, 32, 51, 0.4);
+
+  /* 形状与节奏 */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --gap: 20px;
+  --pad: clamp(18px, 3vw, 34px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.28s;
+
+  /* 字体 */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas,
+    monospace;
+
+  /* 版心 */
+  --content: 1080px;
+}
