@@ -164,7 +164,7 @@ function readManagedWorks() {
               { name: "home.ts", kind: "file" },
               { name: "works.ts", kind: "file" },
               { name: "work.ts", kind: "file" },
-              { name: "process.ts", kind: "file" },
+              { name: "shelf.ts", kind: "file" },
               { name: "feedback.ts", kind: "file" },
               { name: "about.ts", kind: "file" },
               { name: "admin.ts", kind: "file" }

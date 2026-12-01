@@ -82,7 +82,6 @@ export async function homeView(): Promise<HTMLElement> {
             <p class="overline">Log</p>
             <h2 class="section-title">最近的过程</h2>
           </div>
-          <a class="section-link" href="/process" data-link>全部过程 →</a>
         </div>
         <div>
           ${

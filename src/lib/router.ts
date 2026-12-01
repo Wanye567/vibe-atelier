@@ -1,5 +1,5 @@
 /** 路由：History API，无依赖 */
-export type RouteName = "home" | "works" | "work" | "process" | "feedback" | "about" | "admin";
+export type RouteName = "home" | "works" | "work" | "shelf" | "feedback" | "about" | "admin";
 
 export interface Route {
   name: RouteName;
@@ -10,7 +10,7 @@ const ROUTES: readonly RouteName[] = [
   "home",
   "works",
   "work",
-  "process",
+  "shelf",
   "feedback",
   "about",
   "admin"

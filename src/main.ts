@@ -6,7 +6,7 @@ import { aboutView } from "./views/about";
 import { adminView } from "./views/admin";
 import { feedbackView } from "./views/feedback";
 import { homeView } from "./views/home";
-import { processView } from "./views/process";
+import { shelfView } from "./views/shelf";
 import { workView } from "./views/work";
 import { worksView } from "./views/works";
 
@@ -22,8 +22,8 @@ function resolve(route: Route): Promise<HTMLElement> {
       return worksView();
     case "work":
       return workView(route.slug ?? "");
-    case "process":
-      return processView();
+    case "shelf":
+      return Promise.resolve(shelfView());
     case "feedback":
       return feedbackView();
     case "about":
