@@ -475,7 +475,10 @@ function splitList(raw: string): string[] {
 
 function textOf(form: HTMLFormElement, name: string): string {
   const field = form.elements.namedItem(name);
-  return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : "";
+  if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) return field.value;
+  // 状态是 <select>，漏掉它会让每次保存都把状态写回「想法」
+  if (field instanceof HTMLSelectElement) return field.value;
+  return "";
 }
 
 function boolOf(form: HTMLFormElement, name: string): boolean {
