@@ -76,7 +76,9 @@ function loginView(client: NonNullable<typeof supabase>): HTMLElement {
         error.message === "Invalid login credentials" ? "邮箱或密码不对。" : `登录失败：${error.message}`;
       return;
     }
-    location.assign("/admin");
+    // 不跳转整页：整页重载要从头下载一遍 JS、重新初始化客户端，国内网络下要好几秒
+    note.textContent = "登录成功，正在打开后台…";
+    window.dispatchEvent(new PopStateEvent("popstate"));
   });
 
   page.dataset.title = "后台";
@@ -105,6 +107,15 @@ async function dashboardView(): Promise<HTMLElement> {
           : ""
       }
 
+      ${
+        demo
+          ? ""
+          : `<div class="admin-session">
+               <span id="adminEmail"></span>
+               <button class="btn btn-ghost btn-sm" id="signOut" type="button">退出登录</button>
+             </div>`
+      }
+
       <div class="admin-bar">
         <div class="admin-tabs" role="tablist">
           <button class="admin-tab is-on" data-tab="works" role="tab" type="button">作品 <span id="tabWorks">0</span></button>
@@ -120,6 +131,21 @@ async function dashboardView(): Promise<HTMLElement> {
   const worksPanel = qs<HTMLElement>("#worksPanel", page);
   const commentsPanel = qs<HTMLElement>("#commentsPanel", page);
   const actions = qs<HTMLElement>("#adminActions", page);
+
+  if (!demo && supabase) {
+    const client = supabase;
+    void client.auth.getSession().then(({ data }) => {
+      const email = qs<HTMLElement>("#adminEmail", page);
+      if (data.session?.user.email) email.textContent = data.session.user.email;
+    });
+
+    qs<HTMLButtonElement>("#signOut", page).addEventListener("click", () => {
+      void client.auth.signOut().then(() => {
+        toast("已退出");
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      });
+    });
+  }
 
   let works: Work[] = [];
   let comments: AdminComment[] = [];

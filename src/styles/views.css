@@ -716,3 +716,13 @@
     animation: none;
   }
 }
+
+.admin-session {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: -8px 0 14px;
+  font-size: 0.78rem;
+  color: var(--faint);
+}

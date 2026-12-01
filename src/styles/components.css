@@ -4,9 +4,11 @@
   border-radius: var(--r-lg);
   border: 1px solid var(--glass-border);
   background: var(--glass);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(var(--blur)) saturate(1.6);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.6);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(var(--blur)) saturate(1.75);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.75);
   overflow: hidden;
 }
 
@@ -16,7 +18,12 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 20%);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.06) 34%,
+    transparent 62%
+  );
 }
 
 /* 按钮 */
