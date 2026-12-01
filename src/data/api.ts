@@ -104,6 +104,9 @@ function bySort(a: Work, b: Work): number {
 export async function listWorks(): Promise<Work[]> {
   if (!supabase) return demoState.works.filter((work) => work.published).sort(bySort);
 
+  // 评论计数和作品列表互不依赖，一起发，省掉一次往返
+  const countsPromise = commentCounts();
+
   const { data, error } = await supabase
     .from("works")
     .select("*")
@@ -116,7 +119,7 @@ export async function listWorks(): Promise<Work[]> {
     throw new Error("读取作品失败，请稍后重试");
   }
 
-  const counts = await commentCounts();
+  const counts = await countsPromise;
   return (data as WorkRow[]).map((row) => mapWork(row, counts[row.id] ?? 0));
 }
 

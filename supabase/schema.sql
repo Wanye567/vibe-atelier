@@ -110,6 +110,18 @@ drop policy if exists "comments delete owner" on public.comments;
 create policy "comments delete owner" on public.comments
   for delete to authenticated using (true);
 
+-- ---------------------------------------------------------------- 表级授权
+-- RLS 只管"哪些行能看"，管不了"这张表让不让碰"。新项目不会自动给 anon 发通行证，
+-- 少了这段，前端会拿到 42501 permission denied for table works。
+grant usage on schema public to anon, authenticated;
+
+grant select on public.works to anon;
+grant select, insert, update, delete on public.works to authenticated;
+
+grant select on public.comments to anon;
+grant select, insert on public.comments to anon;
+grant select, insert, update, delete on public.comments to authenticated;
+
 -- ---------------------------------------------------------------- 第一条作品
 -- 执行前把 demo 链接改成你自己的，slug 不要改（详情页路由是 /w/<slug>）
 insert into public.works (

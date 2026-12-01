@@ -1,5 +1,5 @@
-/* 各页面专属版式 */
-/* ---------- 首页 ---------- */
+﻿/* 鍚勯〉闈笓灞炵増寮?*/
+/* ---------- 棣栭〉 ---------- */
 .hero {
   display: grid;
   gap: 16px;
@@ -75,7 +75,7 @@
   color: var(--faint);
 }
 
-/* 主打作品 */
+/* 涓绘墦浣滃搧 */
 .featured {
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
@@ -114,7 +114,7 @@
   padding-top: 8px;
 }
 
-/* 作品网格 */
+/* 浣滃搧缃戞牸 */
 .grid-works {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -150,7 +150,7 @@
   line-height: 1;
 }
 
-/* 最近过程 */
+/* 鏈€杩戣繃绋?*/
 .log-entry {
   display: grid;
   grid-template-columns: 104px minmax(0, 1fr);
@@ -190,7 +190,7 @@
   color: var(--accent-deep);
 }
 
-/* ---------- 页面头部 ---------- */
+/* ---------- 椤甸潰澶撮儴 ---------- */
 .page-head {
   display: grid;
   gap: 10px;
@@ -209,7 +209,7 @@
   color: var(--muted);
 }
 
-/* 筛选条 */
+/* 绛涢€夋潯 */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -265,7 +265,7 @@
   border-color: var(--accent-line);
 }
 
-/* ---------- 作品详情 ---------- */
+/* ---------- 浣滃搧璇︽儏 ---------- */
 .detail-cover {
   position: relative;
   margin-top: 10px;
@@ -324,8 +324,7 @@
   margin-top: 34px;
 }
 
-/* grid/flex 子项默认 min-width:auto，会被 <pre> 里的长代码行撑破；
-   统一放开，让代码块自己滚动 */
+/* grid/flex 瀛愰」榛樿 min-width:auto锛屼細琚?<pre> 閲岀殑闀夸唬鐮佽鎾戠牬锛?   缁熶竴鏀惧紑锛岃浠ｇ爜鍧楄嚜宸辨粴鍔?*/
 .detail-grid > *,
 .feedback-grid > *,
 .about-grid > *,
@@ -375,12 +374,12 @@
   margin-top: 40px;
 }
 
-/* ---------- 制作过程 ---------- */
+/* ---------- 鍒朵綔杩囩▼ ---------- */
 .log-list-page .log-entry {
   grid-template-columns: 96px minmax(0, 1fr);
 }
 
-/* ---------- 评论 ---------- */
+/* ---------- 璇勮 ---------- */
 .feedback-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -403,7 +402,7 @@
   padding: clamp(18px, 2.4vw, 26px);
 }
 
-/* ---------- 关于 ---------- */
+/* ---------- 鍏充簬 ---------- */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
@@ -412,7 +411,7 @@
   margin-top: 26px;
 }
 
-/* ---------- 后台 ---------- */
+/* ---------- 鍚庡彴 ---------- */
 .admin-card {
   max-width: 440px;
   margin-top: 28px;
@@ -664,5 +663,56 @@
   .search-wrap input,
   .search-wrap input:focus {
     width: 100%;
+  }
+}
+
+/* 棣栧睆楠ㄦ灦锛氱湡搴撴煡璇㈣涓€绉掍笂涓嬶紝鍏堢粰涓舰鐘讹紝鍒椤甸潰绌虹潃 */
+.page-skeleton {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.sk-line,
+.sk-card {
+  border-radius: var(--r-md);
+  background: linear-gradient(100deg, rgba(23, 32, 51, 0.085) 30%, rgba(23, 32, 51, 0.045) 50%, rgba(23, 32, 51, 0.085) 70%);
+  background-size: 220% 100%;
+  animation: sk-shimmer 1.4s linear infinite;
+}
+
+.sk-line {
+  height: 12px;
+}
+
+.sk-line.sk-big {
+  height: 46px;
+  border-radius: var(--r-lg);
+}
+
+.sk-card {
+  height: 180px;
+}
+
+.sk-card.sk-hero {
+  height: 220px;
+  border-radius: var(--r-xl);
+}
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--gap);
+}
+
+@keyframes sk-shimmer {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line,
+  .sk-card {
+    animation: none;
   }
 }

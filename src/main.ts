@@ -56,6 +56,21 @@ function errorView(error: unknown): HTMLElement {
     </article>`);
 }
 
+/** 首屏骨架：真实数据库在中国大陆一次查询就要一秒上下，不能让页面空着 */
+function skeletonView(): HTMLElement {
+  return html(`
+    <article class="page page-skeleton" aria-hidden="true">
+      <div class="sk-line" style="width:88px"></div>
+      <div class="sk-line sk-big" style="width:66%"></div>
+      <div class="sk-line" style="width:52%"></div>
+      <div class="sk-card sk-hero"></div>
+      <div class="sk-grid">
+        <div class="sk-card"></div>
+        <div class="sk-card"></div>
+      </div>
+    </article>`);
+}
+
 let renderToken = 0;
 
 async function render(): Promise<void> {
@@ -63,6 +78,7 @@ async function render(): Promise<void> {
   const token = ++renderToken;
 
   page.setAttribute("aria-busy", "true");
+  if (!page.firstElementChild) page.replaceChildren(skeletonView());
 
   try {
     const view = await resolve(route);
