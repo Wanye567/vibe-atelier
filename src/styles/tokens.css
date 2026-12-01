@@ -47,5 +47,6 @@
     monospace;
 
   /* 版心 */
-  --content: 1080px;
+  /* 内容列随窗口放宽，但到 1460 就收住，别让行太长 */
+  --content: clamp(1040px, 74vw, 1460px);
 }

@@ -244,6 +244,8 @@
   font-size: 0.95rem;
   line-height: 1.8;
   color: var(--text);
+  /* 版心可以宽，正文不行：一行超过 74 个字符就读着累 */
+  max-width: 74ch;
 }
 
 .prose > :first-child {
